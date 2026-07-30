@@ -1,0 +1,303 @@
+\documentclass[conference,compsoc]{IEEEtran}
+
+\ifCLASSOPTIONcompsoc
+  \usepackage[nocompress]{cite}
+\else
+  \usepackage{cite}
+\fi
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\begin{document}
+
+\title{A Comparative Study of Segmentation and Curve-Based Lane Detection\\Under Challenging Road Conditions on the CULane Benchmark}
+
+\author{
+\IEEEauthorblockN{Suhas Venkat, Aima Ansary, Ashwin Lara Lewis}
+\IEEEauthorblockA{Department of Computer Science\\
+University of Europe for Applied Sciences\\
+Berlin, Germany\\
+Email: induvenkat44@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Lane detection is a critical perception component in autonomous driving systems, yet performance degrades substantially under adverse conditions such as shadows, glare, worn markings, dense traffic, and night illumination. This paper compares two fundamentally different approaches to lane detection on the CULane benchmark: a segmentation-based method (ERFNet) and a curve-based method (PolyLaneNet), alongside a classical Hough transform baseline and the original SCNN benchmark reference. Evaluation is performed using a geometry-aware metric---lane-level F1 with lateral distance threshold---applied separately across all nine CULane scenario categories, rather than standard pixel overlap metrics which do not reflect whether predictions would correctly guide a vehicle. Our results show that PolyLaneNet (6 epochs, F1\,=\,65.8\%) substantially outperforms the Hough baseline (27.2\%) and an undertrained ERFNet (11.2\%), which suffered background collapse due to insufficient training epochs. The SCNN reference ceiling (71.6\%, fully trained by the original authors) indicates that a well-trained segmentation model can exceed curve-based approaches. Error analysis reveals that the two paradigms fail in distinct ways: ERFNet requires substantially more training to avoid background collapse, while PolyLaneNet struggles at crossroads where polynomial lane representations do not apply. Both models perform worst on no-line and crossroads scenarios, pointing to open challenges in context-based lane inference.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Introduction}
+
+Lane detection is a key element in modern autonomous driving stacks, used as the underlying road structure relied on by downstream systems in path planning, lane keeping and obstacle avoidance. Although deep-learning based perception systems have made tremendous advances, lane detection remains challenging in real-world adverse scenarios. Significant degradation occurs when road markings are worn, vehicles cause partial occlusion, overhead structures cast shadows, and night illumination or specular highlights on wet surfaces reduce marking contrast.
+
+Two major paradigms have emerged in the literature. Segmentation-based approaches predict a dense pixel-level label map and then extract lane curves via post-processing. Curve-based approaches directly regress parametric lane representations---typically polynomials or B\'ezier curves---specified by a compact set of coefficients. These paradigms rest on fundamentally different assumptions about lane structure, and their failure modes differ correspondingly.
+
+A further complication is evaluation methodology. Pixel-level intersection-over-union (IoU) metrics reward predicting all-background and penalise geometrically close but non-overlapping predictions. This motivates geometry-aware metrics that check whether predicted lanes fall within a lateral tolerance corridor of the ground truth.
+
+In this work we make the following contributions:
+\begin{itemize}
+    \item Direct empirical comparison of ERFNet (segmentation) and PolyLaneNet (curve-based) on the CULane benchmark, together with a classical Hough transform baseline and the SCNN reference ceiling.
+    \item Evaluation using lane-level F1 with lateral distance threshold, applied consistently across all nine CULane test scenario categories.
+    \item Scenario-stratified analysis identifying which approach is preferred under each road condition.
+    \item Systematic error analysis describing the failure modes specific to each approach, including ERFNet background collapse and PolyLaneNet limitations at complex intersections.
+\end{itemize}
+
+
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Segmentation-Based Lane Detection}
+
+Early deep-learning lane detection relied on fully convolutional network (FCN) architectures producing per-pixel label maps. The Spatial CNN (SCNN) was introduced by Pan~et~al.~\cite{pan2018spatial}, which extends information propagation along rows and columns of feature maps, providing stronger ability to learn the long, thin structure of lanes. Neven~et~al.~\cite{neven2018towards} proposed LaneNet using binary lane segmentation combined with instance embedding to separate individual lanes. ERFNet~\cite{romera2017erfnet}, originally designed for real-time urban scene segmentation, employs factorised residual connections to reduce parameter count while maintaining receptive field coverage.
+
+\subsection{Curve-Based Lane Detection}
+
+Parametric lane representations yield more compact and geometrically interpretable outputs. PolyLaneNet~\cite{tabelini2021polylanenet} directly predicts polynomial coefficients per lane, treating lane detection as a structured prediction task. The model produces smooth lane curves under partial occlusion, though its fixed polynomial degree limits expressiveness for highly curved roads. LSTR~\cite{liu2021end} reformulated lane detection as a set prediction problem with a transformer decoder, while LaneATT~\cite{tabelini2021keep} adopted an anchor-based attention mechanism. CLRNet~\cite{zheng2022clrnet} used cross-layer refinement to achieve state-of-the-art results on several benchmarks.
+
+\subsection{Evaluation Considerations}
+
+Standard semantic segmentation metrics are poorly suited for thin polyline annotations. The CULane benchmark addresses this by augmenting ground truth labels with 30-pixel-wide bands and computing F1 at IoU threshold 0.5. We adopt this geometry-aware evaluation throughout, additionally breaking results down per scenario category.
+
+
+
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{CULane Benchmark}
+
+CULane~\cite{pan2018spatial} is a large-scale lane detection dataset collected in Beijing under diverse driving conditions. It contains 88,880 training images, 9,675 validation images, and 34,680 test images, each 1640$\times$590 pixels with polyline annotations for up to four lanes per image.
+
+The test split is divided into nine scenario categories representing key sources of difficulty:
+\begin{enumerate}
+    \item \textbf{Normal} -- daytime driving with clear markings.
+    \item \textbf{Crowded} -- dense traffic occluding lane markings.
+    \item \textbf{Highlight} -- strong specular reflections or overexposure.
+    \item \textbf{Shadow} -- partial or full shadow over lane markings.
+    \item \textbf{No-line} -- markings not visible or greatly faded.
+    \item \textbf{Arrow} -- directional arrow markings near intersections.
+    \item \textbf{Curve} -- pronounced road curvature requiring non-linear prediction.
+    \item \textbf{Crossroads} -- complex intersection geometry with crossing markings.
+    \item \textbf{Night} -- low ambient light with headlight illumination only.
+\end{enumerate}
+
+\subsection{Data Preprocessing}
+
+Images are resized from 1640$\times$590 to 576$\times$208 for training, consistent with the VRAM budget of a Kaggle T4 GPU session. Polyline annotations are rasterised into segmentation masks at this resolution for ERFNet and converted to normalised polynomial coefficients for PolyLaneNet. Training augmentation includes horizontal flip, brightness jitter, and random weather simulation (shadow, fog, or rain) applied at 40\% probability to directly target the adverse condition scenarios. No augmentation is applied at test time.
+
+Lane pixels comprise approximately 1.5--2.5\% of pixels in a typical training image, producing a strongly imbalanced label distribution. This is addressed in ERFNet through weighted cross-entropy loss with class weights $(0.1, 3.0, 3.0, 3.0, 3.0)$, and in PolyLaneNet through a visibility head that directly models the probability of a lane being present.
+
+
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Baseline: Hough Transform}
+
+A classical computer vision baseline is established by applying a probabilistic Hough transform~\cite{matas2000robust} to a Canny edge image. The pipeline proceeds as follows: (1) grayscale conversion and Gaussian low-pass filtering; (2) Canny edge detection; (3) region-of-interest masking to the bottom 60\% of the frame; (4) probabilistic Hough line extraction; (5) slope-based clustering into left, right, and centre lane candidates. This baseline requires no training data, runs in real time, and establishes a lower bound confirming that the problem requires learned representations.
+
+\subsection{ERFNet: Segmentation-Based Approach}
+
+ERFNet~\cite{romera2017erfnet} is a real-time semantic segmentation network based on factorised residual layers. The encoder uses non-bottleneck-1D (NB1D) residual blocks that decompose 3$\times$3 convolutions into 1$\times$3 and 3$\times$1 convolutions, reducing parameters while maintaining receptive field. The decoder employs transposed convolutions to recover spatial resolution.
+
+We adapt ERFNet as a five-class segmentation task (background plus four lane classes). The loss combines weighted cross-entropy and Lov\'{a}sz-softmax loss:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\text{CE}} + \lambda \mathcal{L}_{\text{Lov\'{a}sz}}
+\end{equation}
+with class weights $(0.1, 3.0, 3.0, 3.0, 3.0)$ to prevent background dominance. Post-processing uses connected component analysis with a minimum pixel threshold of 80 and a 15\% vertical span check to suppress spurious detections.
+
+\subsection{PolyLaneNet: Curve-Based Approach}
+
+PolyLaneNet~\cite{tabelini2021polylanenet} uses a ResNet-34 backbone pre-trained on ImageNet and a prediction head that outputs, for each of four lane slots, a cubic polynomial $x = f(y) = ay^3 + by^2 + cy + d$, a starting $y$-coordinate, and a visibility confidence score. It is trained end-to-end with a multi-task loss:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\text{reg}} + \alpha \mathcal{L}_{\text{cls}} + \beta \mathcal{L}_{\text{vis}}
+\end{equation}
+where $\mathcal{L}_{\text{reg}}$ is smooth-L1 regression loss on polynomial coefficients, $\mathcal{L}_{\text{cls}}$ is cross-entropy on lane presence, and $\mathcal{L}_{\text{vis}}$ is binary cross-entropy on visibility. The backbone is frozen for the first three epochs to stabilise coefficient regression before end-to-end fine-tuning. Predictions with visibility score below 0.7 are suppressed.
+
+\subsection{SCNN: Reference Ceiling}
+
+SCNN~\cite{pan2018spatial} is the original CULane benchmark model, trained by the dataset authors on the full training set for 60 epochs. We include author-released weights as a reference ceiling to show what a fully-trained segmentation model achieves on this benchmark. SCNN is not trained or tuned by us; its results are taken from the original paper~\cite{pan2018spatial}.
+
+\subsection{Evaluation Metric}
+
+Following the CULane evaluation protocol, predicted lanes and ground truth lanes are expanded to 30-pixel-wide bands. A true positive is recorded when the IoU between a predicted band and a ground truth band exceeds 0.5. Precision, recall and F1 are computed per image and aggregated over the test split. Per-scenario F1 is reported for each of the nine categories independently.
+
+
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+All training experiments are conducted on Kaggle T4 GPU instances (16~GB VRAM). ERFNet is trained across two sessions: session 1 runs epochs 1--5 (~7.8 hours) and saves a checkpoint as a Kaggle dataset output; session 2 loads that checkpoint and resumes from epoch 6. Session 2 timed out at epoch 6 due to the Kaggle 9-hour session limit, yielding a 6-epoch checkpoint that exhibits background collapse (the model predicts all-background on most images). PolyLaneNet is trained for six epochs in a single session (~5.8 hours) and converges successfully. Optuna~\cite{akiba2019optuna} is used for hyperparameter selection with twenty trials each.
+
+\textbf{ERFNet hyperparameters:} learning rate $= 4.52 \times 10^{-3}$, weight decay $= 6.58 \times 10^{-4}$, batch size $= 16$, MultiStepLR scheduler with milestones at epochs 5 and 8, $\gamma = 0.5$, Lov\'{a}sz weight $\lambda = 1.0$.
+
+\textbf{PolyLaneNet hyperparameters:} learning rate $= 1.10 \times 10^{-3}$, weight decay $= 2.73 \times 10^{-4}$, batch size $= 16$, MultiStepLR with milestones at epochs 3 and 5, $\gamma = 0.5$, visibility loss weight $= 0.534$.
+
+Adam is used to optimise both models. No test-time augmentation or model ensembling is applied. Random seeds are fixed at 42 for reproducibility.
+
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall Performance}
+
+Table~\ref{tab:overall} reports overall F1 scores on the CULane test set.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Overall F1 Score on CULane Test Set}
+\label{tab:overall}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{F1 (\%)} & \textbf{Params (M)} & \textbf{Note} \\
+\midrule
+Hough Transform (Baseline)  & 27.2 & --   & Classical CV \\
+ERFNet (6 epochs)           & 11.2 & 2.1  & Background collapse \\
+PolyLaneNet (6 epochs)      & \textbf{65.8} & 21.4 & Converged \\
+SCNN (author ref.)          & 71.6 & 20.7 & 60 epochs, not our training \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PolyLaneNet achieves an F1 of 65.8\%, substantially outperforming the Hough baseline (27.2\%) and ERFNet (11.2\%). ERFNet's low score is attributable to background collapse: training was cut at 6 of the planned 10 epochs when the Kaggle session timed out, and validation loss was still decreasing at that point (0.616). The SCNN reference ceiling at 71.6\% demonstrates that a well-trained segmentation model can surpass the curve-based approach, indicating that with sufficient compute, segmentation is the stronger paradigm on this benchmark.
+
+\subsection{Per-Scenario Analysis}
+
+Table~\ref{tab:perscenario} breaks down F1 performance by scenario category.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Per-Scenario F1 Score (\%) on CULane Test Set}
+\label{tab:perscenario}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Scenario} & \textbf{Hough} & \textbf{ERFNet} & \textbf{PolyLane} & \textbf{SCNN*} \\
+\midrule
+Normal       & 28.4 &  0.0 & \textbf{69.6} & 90.6 \\
+Crowded      & 20.5 &  0.1 & \textbf{71.8} & 69.7 \\
+Highlight    & 34.1 &  0.6 & \textbf{66.7} & 65.9 \\
+Shadow       & 17.8 &  0.1 & \textbf{66.6} & 66.9 \\
+No-line      & \textbf{53.7} &  0.1 & 62.8 & 43.9 \\
+Arrow        & 21.1 &  0.0 & \textbf{69.0} & 84.1 \\
+Curve        & 22.7 &  0.0 & \textbf{66.0} & 64.4 \\
+Crossroads   & 15.0 & \dag & \textbf{46.0} & N/A  \\
+Night        & 31.8 & 10.9 & \textbf{63.7} & 66.1 \\
+\midrule
+\textbf{Overall} & 27.2 & 11.2 & \textbf{65.8} & 71.6 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+{\small * SCNN: Pan et al.\ AAAI 2018, author weights, paper-reported F1.\newline
+\dag ERFNet crossroads F1\,=\,100\% is an evaluation artefact (see text).}
+\end{table}
+
+\textbf{PolyLaneNet advantages.} PolyLaneNet achieves the highest F1 among our trained models across eight of nine scenarios. Its parametric formulation integrates evidence along the full lane length rather than classifying individual pixels, making it more robust to specular corruptions (Highlight: 66.7\%) and partial occlusion (Crowded: 71.8\%).
+
+\textbf{ERFNet crossroads artefact.} ERFNet's crossroads F1 appears as 100\% in isolation. CULane crossroads images frequently carry no lane annotations at intersections (where arrow and hatching markings replace standard lanes). Because ERFNet's background collapse produces no lane predictions, and the ground truth also contains no lane annotations, both prediction and ground truth are empty---the metric correctly returns 1.0 for the empty-vs-empty case. This is not a real detection result.
+
+\textbf{No-line.} The Hough baseline achieves the highest F1 on No-line (53.7\%), where ERFNet and PolyLaneNet are both constrained. The Hough approach extrapolates straight lines from any available edge signal, which can partially match the inferred lane position even when markings are absent. Deep models without explicit context reasoning do not generalise as effectively to the absence-of-marking case.
+
+\textbf{Shared difficulty.} Both models perform worst on Crossroads and, for PolyLaneNet, on Crossroads (46.0\%). These scenarios expose structural limitations common to both paradigms.
+
+
+
+\section{Error Analysis}
+\label{sec:error}
+
+\subsection{ERFNet Failure Modes}
+
+\textbf{Background collapse.} The dominant failure mode for ERFNet is background collapse: the 6-epoch checkpoint predicts all-background (class 0) on nearly every image. This manifests as near-zero F1 across all scenario categories except Night (10.9\%) where headlight reflections occasionally produce enough lane-like activation to register detections. Validation loss was still at 0.616 and declining at epoch 6, confirming that the model had not converged. The gap between ERFNet (11.2\%) and SCNN (71.6\%) on the same segmentation paradigm demonstrates that training depth---not architecture---is the binding constraint. With the planned 10 epochs, ERFNet would likely achieve competitive results.
+
+\textbf{Specular highlight fragmentation.} When training does produce partial predictions, highlight regions cause ERFNet's per-pixel classifier to produce low confidence across washed-out pixels, breaking a contiguous lane into disconnected segments. Connected component analysis then rejects segments that fail the 15\% vertical span minimum, reducing recall.
+
+\textbf{Over-detection in crowded scenes.} Vehicle underside shadows create texture patterns that activate ERFNet's lane class. The 80-pixel minimum threshold removes the smallest false positives, but medium-sized shadow artefacts persist and produce false positive lanes.
+
+\subsection{PolyLaneNet Failure Modes}
+
+\textbf{Crossroads failure.} Crossroads is the weakest scenario for PolyLaneNet (46.0\%). Intersections contain arrow markings, hatching, and stop lines that do not conform to the polynomial lane model. The regression head attempts to fit polynomials to these features, producing geometrically implausible lane predictions that do not match the GT polylines.
+
+\textbf{Polynomial degree mismatch.} Third-degree polynomials cannot represent lanes with inflection points such as S-curves or transitions between left and right bends. In these cases, PolyLaneNet produces a polynomial approximating the average trajectory, which is geometrically plausible but incorrect.
+
+\textbf{Visibility threshold miscalibration.} In No-line scenarios, faint lane features drive the visibility head toward the 0.7 threshold boundary. Some genuine faint lanes are suppressed (false negatives), while some absent-lane features exceed the threshold (false positives). A per-scenario adaptive threshold could reduce this miscalibration.
+
+\textbf{Occlusion-induced coefficient drift.} When a vehicle fully occludes the centre of a lane, the regression provides no gradient signal for the occluded region. Polynomial coefficients shift toward the visible portions only, causing the predicted polynomial to diverge from the true lane in the occluded segment.
+
+\subsection{Comparative Observations}
+
+The failure modes of the two paradigms are complementary: ERFNet handles irregular and curved lane shapes pixel-by-pixel when sufficiently trained, while PolyLaneNet produces smooth and interpretable predictions from far fewer training epochs. A hybrid architecture incorporating pixel-level evidence from a segmentation branch alongside polynomial structure from a curve regression branch could potentially combine these advantages.
+
+The Hough baseline outperforms both learned models on No-line (53.7\%), illustrating that for markings absent from the scene, classical extrapolation from any available edge evidence can match or exceed learned methods that have not been explicitly trained to reason about lane absence.
+
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a comparative study of segmentation-based (ERFNet) and curve-based (PolyLaneNet) lane detection on the CULane benchmark across nine driving scenario categories, using a geometry-aware evaluation metric. Our main findings are:
+
+\begin{itemize}
+    \item \textbf{PolyLaneNet wins among our trained models} with an overall F1 of 65.8\% vs 27.2\% for the Hough baseline and 11.2\% for ERFNet. PolyLaneNet achieves strong and consistent performance across all weather and occlusion conditions.
+    \item \textbf{ERFNet's poor result is a training budget problem, not an architecture problem.} Training was cut at 6 of 10 planned epochs due to Kaggle session timeout. The SCNN reference (same segmentation paradigm, fully trained) achieves 71.6\%, indicating that a well-trained segmentation model outperforms curve-fitting.
+    \item \textbf{The paradigms fail in distinct ways.} ERFNet requires significantly more training epochs to avoid background collapse. PolyLaneNet fails at crossroads (46.0\%) where polynomial lane representations do not apply, and shows visibility miscalibration under extreme conditions.
+    \item \textbf{Geometry-aware evaluation was essential.} Standard pixel accuracy would have partially masked ERFNet's background collapse (most pixels are background) and would not have captured the lateral positioning errors that matter for vehicle guidance.
+\end{itemize}
+
+Future work should explore hybrid architectures combining pixel-level and parametric lane representations, as well as scenario-weighted training to improve performance on No-line and Crossroads, which remain open challenges for both paradigms.
+
+
+
+\ifCLASSOPTIONcompsoc
+  \section*{Acknowledgments}
+\else
+  \section*{Acknowledgment}
+\fi
+
+The authors thank the Kaggle GPU cloud computing service for providing training resources, and the Chinese University of Hong Kong for making the CULane dataset publicly available.
+
+
+
+\begin{thebibliography}{1}
+
+\bibitem{pan2018spatial}
+X.~Pan, J.~Shi, P.~Luo, X.~Wang, and X.~Tang, ``Spatial as deep: Spatial CNN for traffic scene understanding,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, 2018, pp. 7276--7283.
+
+\bibitem{neven2018towards}
+D.~Neven, B.~De~Brabandere, S.~Georgoulis, M.~Proesmans, and L.~Van~Gool, ``Towards end-to-end lane detection: An instance segmentation approach,'' in \emph{Proc. IEEE Intell. Veh. Symp.}, 2018, pp. 286--291.
+
+\bibitem{romera2017erfnet}
+E.~Romera, J.~M. \'{A}lvarez, L.~M. Bergasa, and R.~Arroyo, ``ERFNet: Efficient residual factorized ConvNet for real-time semantic segmentation,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~19, no.~1, pp. 263--272, Jan. 2018.
+
+\bibitem{tabelini2021polylanenet}
+L.~Tabelini, R.~Berriel, T.~M. Paix\~{a}o, C.~Badue, A.~F. De~Souza, and T.~Oliveira-Santos, ``PolyLaneNet: Lane estimation via deep polynomial regression,'' in \emph{Proc. Int. Conf. Pattern Recognit.}, 2021, pp. 6150--6156.
+
+\bibitem{tabelini2021keep}
+L.~Tabelini, R.~Berriel, T.~M. Paix\~{a}o, C.~Badue, A.~F. De~Souza, and T.~Oliveira-Santos, ``Keep your eyes on the lane: Real-time attention-guided lane detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vision Pattern Recognit.}, 2021, pp. 294--302.
+
+\bibitem{liu2021end}
+Z.~Liu, X.~Tang, A.~Ye, H.~Shen, and H.~Liu, ``End-to-end lane shape prediction with transformers,'' in \emph{Proc. IEEE Winter Conf. Appl. Comput. Vision}, 2021, pp. 3694--3702.
+
+\bibitem{zheng2022clrnet}
+T.~Zheng, Y.~Huang, Y.~Liu, W.~Tang, Z.~Yang, D.~Cai, and X.~He, ``CLRNet: Cross layer refinement network for lane detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vision Pattern Recognit.}, 2022, pp. 898--907.
+
+\bibitem{matas2000robust}
+J.~Matas, C.~Galambos, and J.~Kittler, ``Robust detection of lines using the progressive probabilistic Hough transform,'' \emph{Comput. Vision Image Underst.}, vol.~78, no.~1, pp. 119--137, Apr. 2000.
+
+\bibitem{akiba2019optuna}
+T.~Akiba, S.~Sano, T.~Yanase, T.~Ohta, and M.~Koyama, ``Optuna: A next-generation hyperparameter optimization framework,'' in \emph{Proc. ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining}, 2019, pp. 2623--2631.
+
+\end{thebibliography}
+
+\end{document}

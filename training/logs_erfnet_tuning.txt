@@ -1,0 +1,8 @@
+[I 2026-06-08 22:19:00,217] A new study created in RDB with name: erfnet_tuning
+
+============================================================
+  Optuna search: erfnet  |  20 trials  |  8 epochs each
+============================================================
+
+  0%|          | 0/20 [00:00<?, ?it/s]/opt/anaconda3/envs/mask/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

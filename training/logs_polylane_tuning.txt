@@ -1,0 +1,204 @@
+[I 2026-06-09 00:35:15,265] A new study created in RDB with name: polylane_tuning
+
+============================================================
+  Optuna search: polylane  |  20 trials  |  5 epochs each
+============================================================
+
+  0%|          | 0/20 [00:00<?, ?it/s]                                        0%|          | 0/20 [00:47<?, ?it/s]Best trial: 0. Best value: 0.676534:   0%|          | 0/20 [00:47<?, ?it/s]Best trial: 0. Best value: 0.676534:   5%|▌         | 1/20 [00:47<15:10, 47.90s/it]                                                                                   Best trial: 0. Best value: 0.676534:   5%|▌         | 1/20 [01:32<15:10, 47.90s/it]Best trial: 1. Best value: 0.116891:   5%|▌         | 1/20 [01:32<15:10, 47.90s/it]Best trial: 1. Best value: 0.116891:  10%|█         | 2/20 [01:32<13:51, 46.20s/it]                                                                                   Best trial: 1. Best value: 0.116891:  10%|█         | 2/20 [02:37<13:51, 46.20s/it]Best trial: 1. Best value: 0.116891:  10%|█         | 2/20 [02:37<13:51, 46.20s/it]Best trial: 1. Best value: 0.116891:  15%|█▌        | 3/20 [02:37<15:24, 54.38s/it]                                                                                   Best trial: 1. Best value: 0.116891:  15%|█▌        | 3/20 [03:39<15:24, 54.38s/it]Best trial: 1. Best value: 0.116891:  15%|█▌        | 3/20 [03:39<15:24, 54.38s/it]Best trial: 1. Best value: 0.116891:  20%|██        | 4/20 [03:39<15:18, 57.41s/it]                                                                                   Best trial: 1. Best value: 0.116891:  20%|██        | 4/20 [04:29<15:18, 57.41s/it]Best trial: 1. Best value: 0.116891:  20%|██        | 4/20 [04:29<15:18, 57.41s/it]Best trial: 1. Best value: 0.116891:  25%|██▌       | 5/20 [04:29<13:40, 54.73s/it]                                                                                   Best trial: 1. Best value: 0.116891:  25%|██▌       | 5/20 [05:21<13:40, 54.73s/it]Best trial: 1. Best value: 0.116891:  25%|██▌       | 5/20 [05:21<13:40, 54.73s/it]Best trial: 1. Best value: 0.116891:  30%|███       | 6/20 [05:21<12:33, 53.85s/it]                                                                                   Best trial: 1. Best value: 0.116891:  30%|███       | 6/20 [06:02<12:33, 53.85s/it]Best trial: 1. Best value: 0.116891:  30%|███       | 6/20 [06:02<12:33, 53.85s/it]Best trial: 1. Best value: 0.116891:  35%|███▌      | 7/20 [06:02<10:46, 49.74s/it]                                                                                   Best trial: 1. Best value: 0.116891:  35%|███▌      | 7/20 [06:35<10:46, 49.74s/it]Best trial: 1. Best value: 0.116891:  35%|███▌      | 7/20 [06:35<10:46, 49.74s/it]Best trial: 1. Best value: 0.116891:  40%|████      | 8/20 [06:35<08:52, 44.36s/it]                                                                                   Best trial: 1. Best value: 0.116891:  40%|████      | 8/20 [07:30<08:52, 44.36s/it]Best trial: 1. Best value: 0.116891:  40%|████      | 8/20 [07:30<08:52, 44.36s/it]Best trial: 1. Best value: 0.116891:  45%|████▌     | 9/20 [07:30<08:44, 47.72s/it]                                                                                   Best trial: 1. Best value: 0.116891:  45%|████▌     | 9/20 [08:04<08:44, 47.72s/it]Best trial: 1. Best value: 0.116891:  45%|████▌     | 9/20 [08:04<08:44, 47.72s/it]Best trial: 1. Best value: 0.116891:  50%|█████     | 10/20 [08:04<07:15, 43.58s/it]                                                                                    Best trial: 1. Best value: 0.116891:  50%|█████     | 10/20 [08:42<07:15, 43.58s/it]Best trial: 1. Best value: 0.116891:  50%|█████     | 10/20 [08:42<07:15, 43.58s/it]Best trial: 1. Best value: 0.116891:  55%|█████▌    | 11/20 [08:42<06:16, 41.78s/it]                                                                                    Best trial: 1. Best value: 0.116891:  55%|█████▌    | 11/20 [09:21<06:16, 41.78s/it]Best trial: 1. Best value: 0.116891:  55%|█████▌    | 11/20 [09:21<06:16, 41.78s/it]Best trial: 1. Best value: 0.116891:  60%|██████    | 12/20 [09:21<05:26, 40.81s/it]                                                                                    Best trial: 1. Best value: 0.116891:  60%|██████    | 12/20 [09:55<05:26, 40.81s/it]Best trial: 1. Best value: 0.116891:  60%|██████    | 12/20 [09:55<05:26, 40.81s/it]Best trial: 1. Best value: 0.116891:  65%|██████▌   | 13/20 [09:55<04:31, 38.86s/it]                                                                                    Best trial: 1. Best value: 0.116891:  65%|██████▌   | 13/20 [10:51<04:31, 38.86s/it]Best trial: 13. Best value: 0.0507693:  65%|██████▌   | 13/20 [10:51<04:31, 38.86s/it]Best trial: 13. Best value: 0.0507693:  70%|███████   | 14/20 [10:51<04:24, 44.13s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  70%|███████   | 14/20 [11:25<04:24, 44.13s/it]Best trial: 13. Best value: 0.0507693:  70%|███████   | 14/20 [11:25<04:24, 44.13s/it]Best trial: 13. Best value: 0.0507693:  75%|███████▌  | 15/20 [11:25<03:25, 41.13s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  75%|███████▌  | 15/20 [12:26<03:25, 41.13s/it]Best trial: 13. Best value: 0.0507693:  75%|███████▌  | 15/20 [12:26<03:25, 41.13s/it]Best trial: 13. Best value: 0.0507693:  80%|████████  | 16/20 [12:26<03:07, 46.90s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  80%|████████  | 16/20 [13:23<03:07, 46.90s/it]Best trial: 13. Best value: 0.0507693:  80%|████████  | 16/20 [13:23<03:07, 46.90s/it]Best trial: 13. Best value: 0.0507693:  85%|████████▌ | 17/20 [13:23<02:30, 50.16s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  85%|████████▌ | 17/20 [13:58<02:30, 50.16s/it]Best trial: 13. Best value: 0.0507693:  85%|████████▌ | 17/20 [13:58<02:30, 50.16s/it]Best trial: 13. Best value: 0.0507693:  90%|█████████ | 18/20 [13:58<01:30, 45.34s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  90%|█████████ | 18/20 [14:41<01:30, 45.34s/it]Best trial: 13. Best value: 0.0507693:  90%|█████████ | 18/20 [14:41<01:30, 45.34s/it]Best trial: 13. Best value: 0.0507693:  95%|█████████▌| 19/20 [14:41<00:44, 44.75s/it]                                                                                      Best trial: 13. Best value: 0.0507693:  95%|█████████▌| 19/20 [15:19<00:44, 44.75s/it]Best trial: 13. Best value: 0.0507693:  95%|█████████▌| 19/20 [15:19<00:44, 44.75s/it]Best trial: 13. Best value: 0.0507693: 100%|██████████| 20/20 [15:19<00:00, 42.72s/it]Best trial: 13. Best value: 0.0507693: 100%|██████████| 20/20 [15:19<00:00, 45.97s/it]
+Device: mps
+  Epoch   1/5 | train=1.6867 val=1.4204 | 13s
+    Saved training/optuna_runs/trial_0/polylane_best.pth
+  Epoch   2/5 | train=1.5415 val=0.9961 | 8s
+    Saved training/optuna_runs/trial_0/polylane_best.pth
+  Epoch   3/5 | train=1.3687 val=0.7839 | 8s
+    Saved training/optuna_runs/trial_0/polylane_best.pth
+  Epoch   4/5 | train=1.2958 val=0.6765 | 9s
+    Saved training/optuna_runs/trial_0/polylane_best.pth
+  Epoch   5/5 | train=1.2895 val=0.7211 | 9s
+[I 2026-06-09 00:36:03,171] Trial 0 finished with value: 0.6765340298414231 and parameters: {'lr': 0.00017400433689250308, 'weight_decay': 0.0007642603674750682, 'batch_size': 8, 'scheduler': 'cosine', 'vis_weight': 2.6836767339232526}. Best is trial 0 with value: 0.6765340298414231.
+Device: mps
+  Epoch   1/5 | train=1.3478 val=0.1824 | 9s
+    Saved training/optuna_runs/trial_1/polylane_best.pth
+  Epoch   2/5 | train=1.0469 val=0.1515 | 8s
+    Saved training/optuna_runs/trial_1/polylane_best.pth
+  Epoch   3/5 | train=1.0764 val=0.1815 | 9s
+  Epoch   4/5 | train=1.1340 val=0.1396 | 9s
+    Saved training/optuna_runs/trial_1/polylane_best.pth
+  Epoch   5/5 | train=0.8959 val=0.1169 | 9s
+    Saved training/optuna_runs/trial_1/polylane_best.pth
+[I 2026-06-09 00:36:48,183] Trial 1 finished with value: 0.11689135320484638 and parameters: {'lr': 0.0019299351317945527, 'weight_decay': 0.00034542475206885873, 'batch_size': 8, 'scheduler': 'cosine', 'vis_weight': 2.452660291039703}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=0.5644 val=0.5336 | 14s
+    Saved training/optuna_runs/trial_2/polylane_best.pth
+  Epoch   2/5 | train=0.5538 val=0.4584 | 12s
+    Saved training/optuna_runs/trial_2/polylane_best.pth
+  Epoch   3/5 | train=0.5019 val=0.4032 | 12s
+    Saved training/optuna_runs/trial_2/polylane_best.pth
+  Epoch   4/5 | train=0.4887 val=0.2947 | 12s
+    Saved training/optuna_runs/trial_2/polylane_best.pth
+  Epoch   5/5 | train=0.4775 val=0.3236 | 13s
+[I 2026-06-09 00:37:52,298] Trial 2 finished with value: 0.2946828693935746 and parameters: {'lr': 0.0007664760718158845, 'weight_decay': 0.0007107666620448733, 'batch_size': 2, 'scheduler': 'cosine', 'vis_weight': 0.8291262468627829}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=1.1724 val=0.7050 | 12s
+    Saved training/optuna_runs/trial_3/polylane_best.pth
+  Epoch   2/5 | train=1.0535 val=0.4487 | 12s
+    Saved training/optuna_runs/trial_3/polylane_best.pth
+  Epoch   3/5 | train=0.9834 val=0.3994 | 13s
+    Saved training/optuna_runs/trial_3/polylane_best.pth
+  Epoch   4/5 | train=0.9386 val=0.3179 | 13s
+    Saved training/optuna_runs/trial_3/polylane_best.pth
+  Epoch   5/5 | train=0.8653 val=0.2839 | 11s
+    Saved training/optuna_runs/trial_3/polylane_best.pth
+[I 2026-06-09 00:38:54,359] Trial 3 finished with value: 0.2839138793121827 and parameters: {'lr': 0.001638952417822714, 'weight_decay': 0.0009996174939117324, 'batch_size': 2, 'scheduler': 'step', 'vis_weight': 1.7796370031593043}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=1.0144 val=0.6883 | 10s
+    Saved training/optuna_runs/trial_4/polylane_best.pth
+  Epoch   2/5 | train=0.8227 val=0.3937 | 10s
+    Saved training/optuna_runs/trial_4/polylane_best.pth
+  Epoch   3/5 | train=0.6837 val=0.2308 | 10s
+    Saved training/optuna_runs/trial_4/polylane_best.pth
+  Epoch   4/5 | train=0.6346 val=0.2183 | 10s
+    Saved training/optuna_runs/trial_4/polylane_best.pth
+  Epoch   5/5 | train=0.6327 val=0.1994 | 10s
+    Saved training/optuna_runs/trial_4/polylane_best.pth
+[I 2026-06-09 00:39:44,334] Trial 4 finished with value: 0.19936529770493508 and parameters: {'lr': 0.0004996976803374803, 'weight_decay': 0.0007878146952386152, 'batch_size': 8, 'scheduler': 'cosine', 'vis_weight': 1.5403809651679723}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=0.4063 val=0.3085 | 10s
+    Saved training/optuna_runs/trial_5/polylane_best.pth
+  Epoch   2/5 | train=0.3623 val=0.2244 | 10s
+    Saved training/optuna_runs/trial_5/polylane_best.pth
+  Epoch   3/5 | train=0.3283 val=0.1719 | 10s
+    Saved training/optuna_runs/trial_5/polylane_best.pth
+  Epoch   4/5 | train=0.3097 val=0.1358 | 10s
+    Saved training/optuna_runs/trial_5/polylane_best.pth
+  Epoch   5/5 | train=0.2888 val=0.1375 | 10s
+[I 2026-06-09 00:40:36,478] Trial 5 finished with value: 0.1358402706682682 and parameters: {'lr': 0.00027747774882985374, 'weight_decay': 8.037159864543164e-05, 'batch_size': 8, 'scheduler': 'step', 'vis_weight': 0.5790524517372935}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=0.8459 val=0.7711 | 14s
+    Saved training/optuna_runs/trial_6/polylane_best.pth
+  Epoch   2/5 | train=0.7215 val=0.7899 | 14s
+  Epoch   3/5 | train=0.7440 val=0.6017 | 13s
+    Saved training/optuna_runs/trial_6/polylane_best.pth
+[I 2026-06-09 00:41:17,739] Trial 6 pruned. 
+Device: mps
+  Epoch   1/5 | train=1.1322 val=0.9485 | 10s
+    Saved training/optuna_runs/trial_7/polylane_best.pth
+  Epoch   2/5 | train=0.9986 val=0.6565 | 11s
+    Saved training/optuna_runs/trial_7/polylane_best.pth
+  Epoch   3/5 | train=0.9067 val=0.5451 | 11s
+    Saved training/optuna_runs/trial_7/polylane_best.pth
+[I 2026-06-09 00:41:50,579] Trial 7 pruned. 
+Device: mps
+  Epoch   1/5 | train=1.3340 val=0.8216 | 10s
+    Saved training/optuna_runs/trial_8/polylane_best.pth
+  Epoch   2/5 | train=1.0277 val=0.4141 | 11s
+    Saved training/optuna_runs/trial_8/polylane_best.pth
+  Epoch   3/5 | train=0.9357 val=0.2492 | 10s
+    Saved training/optuna_runs/trial_8/polylane_best.pth
+  Epoch   4/5 | train=0.9047 val=0.2027 | 11s
+    Saved training/optuna_runs/trial_8/polylane_best.pth
+  Epoch   5/5 | train=0.8616 val=0.1891 | 10s
+    Saved training/optuna_runs/trial_8/polylane_best.pth
+[I 2026-06-09 00:42:45,685] Trial 8 finished with value: 0.18911728486418725 and parameters: {'lr': 0.0006141110813183605, 'weight_decay': 0.00021561544058266115, 'batch_size': 8, 'scheduler': 'cosine', 'vis_weight': 2.105231554437104}. Best is trial 1 with value: 0.11689135320484638.
+Device: mps
+  Epoch   1/5 | train=1.7700 val=1.3952 | 11s
+    Saved training/optuna_runs/trial_9/polylane_best.pth
+  Epoch   2/5 | train=1.5357 val=0.9904 | 11s
+    Saved training/optuna_runs/trial_9/polylane_best.pth
+  Epoch   3/5 | train=1.3483 val=0.7062 | 11s
+    Saved training/optuna_runs/trial_9/polylane_best.pth
+[I 2026-06-09 00:43:19,994] Trial 9 pruned. 
+Device: mps
+  Epoch   1/5 | train=3.0757 val=2.8225 | 13s
+    Saved training/optuna_runs/trial_10/polylane_best.pth
+  Epoch   2/5 | train=2.7567 val=2.3709 | 12s
+    Saved training/optuna_runs/trial_10/polylane_best.pth
+  Epoch   3/5 | train=2.6748 val=2.0598 | 12s
+    Saved training/optuna_runs/trial_10/polylane_best.pth
+[I 2026-06-09 00:43:57,710] Trial 10 pruned. 
+Device: mps
+  Epoch   1/5 | train=2.4715 val=5.1036 | 12s
+    Saved training/optuna_runs/trial_11/polylane_best.pth
+  Epoch   2/5 | train=2.3165 val=0.4772 | 13s
+    Saved training/optuna_runs/trial_11/polylane_best.pth
+  Epoch   3/5 | train=1.9716 val=0.4662 | 13s
+    Saved training/optuna_runs/trial_11/polylane_best.pth
+[I 2026-06-09 00:44:36,309] Trial 11 pruned. 
+Device: mps
+  Epoch   1/5 | train=2.1305 val=1.2859 | 11s
+    Saved training/optuna_runs/trial_12/polylane_best.pth
+  Epoch   2/5 | train=1.7460 val=0.6805 | 11s
+    Saved training/optuna_runs/trial_12/polylane_best.pth
+  Epoch   3/5 | train=1.4831 val=0.4128 | 12s
+    Saved training/optuna_runs/trial_12/polylane_best.pth
+[I 2026-06-09 00:45:10,659] Trial 12 pruned. 
+Device: mps
+  Epoch   1/5 | train=0.3717 val=0.2442 | 11s
+    Saved training/optuna_runs/trial_13/polylane_best.pth
+  Epoch   2/5 | train=0.2879 val=0.1305 | 10s
+    Saved training/optuna_runs/trial_13/polylane_best.pth
+  Epoch   3/5 | train=0.2529 val=0.0696 | 11s
+    Saved training/optuna_runs/trial_13/polylane_best.pth
+  Epoch   4/5 | train=0.2347 val=0.0582 | 12s
+    Saved training/optuna_runs/trial_13/polylane_best.pth
+  Epoch   5/5 | train=0.2117 val=0.0508 | 11s
+    Saved training/optuna_runs/trial_13/polylane_best.pth
+[I 2026-06-09 00:46:06,972] Trial 13 finished with value: 0.05076929787173867 and parameters: {'lr': 0.0011019546929512175, 'weight_decay': 0.00027338216649652503, 'batch_size': 8, 'scheduler': 'step', 'vis_weight': 0.5343677444402934}. Best is trial 13 with value: 0.05076929787173867.
+Device: mps
+  Epoch   1/5 | train=3.0046 val=1.3619 | 11s
+    Saved training/optuna_runs/trial_14/polylane_best.pth
+  Epoch   2/5 | train=1.8289 val=0.6339 | 11s
+    Saved training/optuna_runs/trial_14/polylane_best.pth
+  Epoch   3/5 | train=2.1089 val=0.3511 | 11s
+    Saved training/optuna_runs/trial_14/polylane_best.pth
+[I 2026-06-09 00:46:41,143] Trial 14 pruned. 
+Device: mps
+  Epoch   1/5 | train=1.7857 val=0.3695 | 11s
+    Saved training/optuna_runs/trial_15/polylane_best.pth
+  Epoch   2/5 | train=1.5219 val=0.4113 | 12s
+  Epoch   3/5 | train=1.3620 val=0.1921 | 11s
+    Saved training/optuna_runs/trial_15/polylane_best.pth
+  Epoch   4/5 | train=1.2865 val=0.2063 | 12s
+  Epoch   5/5 | train=1.3096 val=0.2048 | 12s
+[I 2026-06-09 00:47:41,463] Trial 15 finished with value: 0.19208654447605736 and parameters: {'lr': 0.0013446168919808994, 'weight_decay': 0.0004086019493873413, 'batch_size': 4, 'scheduler': 'step', 'vis_weight': 3.1277901976850266}. Best is trial 13 with value: 0.05076929787173867.
+Device: mps
+  Epoch   1/5 | train=1.4838 val=0.8093 | 11s
+    Saved training/optuna_runs/trial_16/polylane_best.pth
+  Epoch   2/5 | train=1.0654 val=0.2474 | 11s
+    Saved training/optuna_runs/trial_16/polylane_best.pth
+  Epoch   3/5 | train=0.9620 val=0.1770 | 11s
+    Saved training/optuna_runs/trial_16/polylane_best.pth
+  Epoch   4/5 | train=0.9329 val=0.1654 | 12s
+    Saved training/optuna_runs/trial_16/polylane_best.pth
+  Epoch   5/5 | train=0.8205 val=0.1352 | 11s
+    Saved training/optuna_runs/trial_16/polylane_best.pth
+[I 2026-06-09 00:48:39,209] Trial 16 finished with value: 0.13516625426709653 and parameters: {'lr': 0.0009031285206031574, 'weight_decay': 0.0002456447313025287, 'batch_size': 8, 'scheduler': 'cosine', 'vis_weight': 2.2890641883659075}. Best is trial 13 with value: 0.05076929787173867.
+Device: mps
+  Epoch   1/5 | train=2.5034 val=0.8841 | 11s
+    Saved training/optuna_runs/trial_17/polylane_best.pth
+  Epoch   2/5 | train=1.8440 val=0.2527 | 11s
+    Saved training/optuna_runs/trial_17/polylane_best.pth
+  Epoch   3/5 | train=1.7812 val=0.2253 | 11s
+    Saved training/optuna_runs/trial_17/polylane_best.pth
+[I 2026-06-09 00:49:13,306] Trial 17 pruned. 
+Device: mps
+  Epoch   1/5 | train=0.8692 val=0.8035 | 14s
+    Saved training/optuna_runs/trial_18/polylane_best.pth
+  Epoch   2/5 | train=0.8327 val=0.8775 | 14s
+  Epoch   3/5 | train=0.8387 val=0.7682 | 15s
+    Saved training/optuna_runs/trial_18/polylane_best.pth
+[I 2026-06-09 00:49:56,675] Trial 18 pruned. 
+Device: mps
+  Epoch   1/5 | train=1.8388 val=1.1417 | 12s
+    Saved training/optuna_runs/trial_19/polylane_best.pth
+  Epoch   2/5 | train=1.5957 val=0.5930 | 12s
+    Saved training/optuna_runs/trial_19/polylane_best.pth
+  Epoch   3/5 | train=1.2018 val=0.4684 | 13s
+    Saved training/optuna_runs/trial_19/polylane_best.pth
+[I 2026-06-09 00:50:34,684] Trial 19 pruned. 
+
+Best trial:
+  val_loss : 0.05077
+  params   : {'lr': 0.0011019546929512175, 'weight_decay': 0.00027338216649652503, 'batch_size': 8, 'scheduler': 'step', 'vis_weight': 0.5343677444402934}
+
+Saved best params → training/optuna_runs/polylane_best_params.json

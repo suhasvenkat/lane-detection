@@ -1,0 +1,8 @@
+[
+  {"epoch": 1, "train": 0.75591, "val": 0.67146, "lane_px_pct": 4.87},
+  {"epoch": 2, "train": 0.69593, "val": 0.66242, "lane_px_pct": 5.917},
+  {"epoch": 3, "train": 0.68973, "val": 0.65631, "lane_px_pct": 6.697},
+  {"epoch": 4, "train": 0.66672, "val": 0.64336, "lane_px_pct": 3.557},
+  {"epoch": 5, "train": 0.66192, "val": 0.63264, "lane_px_pct": 7.673},
+  {"epoch": 6, "train": 0.64484, "val": 0.61635, "lane_px_pct": 6.582}
+]

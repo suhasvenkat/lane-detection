@@ -1,0 +1,38 @@
+# Lane Detection Project - Model Config
+
+erfnet:
+  num_classes: 5          # 4 lanes + background
+  input_h: 288
+  input_w: 800
+  pretrained: true
+  dropout: 0.1
+
+polylane:
+  num_lanes: 4
+  num_points: 5           # polynomial degree + 1
+  input_h: 288
+  input_w: 800
+  backbone: resnet34
+
+training:
+  batch_size: 8           # Colab-safe
+  epochs: 30
+  lr: 1e-3
+  scheduler: cosine
+  img_h: 288
+  img_w: 800
+
+culane:
+  root: "/content/CULane"
+  num_lanes: 4
+  row_anchors: 56         # vertical sample points
+  categories:
+    - normal
+    - crowded
+    - hlight
+    - shadow
+    - noline
+    - arrow
+    - curve
+    - cross
+    - night

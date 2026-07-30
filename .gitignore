@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv
+venv/
+*.egg-info/
+dist/
+*.pyc
+
+# Model weights (too large for git)
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.pkl
+backend/weights/
+
+# Dataset images (too large for git — use download scripts)
+data/CULane/driver_*/
+data/CULane/laneseg_label_w16_test/
+data/CULane/*.tar.gz
+data/SyntheticLane/arrow/
+data/SyntheticLane/cross/
+data/SyntheticLane/crowded/
+data/SyntheticLane/curve/
+data/SyntheticLane/hlight/
+data/SyntheticLane/night/
+data/SyntheticLane/noline/
+data/SyntheticLane/normal/
+data/SyntheticLane/shadow/
+
+# Optuna trial weights
+training/optuna_runs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# LaTeX build artifacts
+ieee_paper/*.aux
+ieee_paper/*.log
+ieee_paper/*.out
+ieee_paper/*.synctex.gz
+ieee_paper/*.toc
+ieee_paper/*.bbl
+ieee_paper/*.blg
+ieee_paper/*.fls
+ieee_paper/*.fdb_latexmk
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Misc
+*.swp
+*.swo
+.claude/

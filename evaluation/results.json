@@ -1,0 +1,26 @@
+{
+  "erfnet": {
+    "hlight": 0.5313,
+    "overall": 0.542,
+    "shadow": 0.5699,
+    "crowded": 0.5655,
+    "normal": 0.6563,
+    "curve": 0.5596,
+    "cross": 0.1192,
+    "noline": 0.4753,
+    "arrow": 0.6418,
+    "night": 0.5683
+  },
+  "polylane": {
+    "hlight": 0.5223,
+    "overall": 0.5119,
+    "shadow": 0.5557,
+    "crowded": 0.5551,
+    "normal": 0.5342,
+    "curve": 0.4501,
+    "cross": 0.2441,
+    "noline": 0.4953,
+    "arrow": 0.5305,
+    "night": 0.5552
+  }
+}

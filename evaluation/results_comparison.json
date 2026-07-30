@@ -1,0 +1,38 @@
+{
+  "erfnet": {
+    "normal": 0.0,
+    "crowded": 0.0005,
+    "hlight": 0.0062,
+    "shadow": 0.0011,
+    "noline": 0.0007,
+    "arrow": 0.0,
+    "curve": 0.0,
+    "cross": 1.0,
+    "night": 0.1086,
+    "overall": 0.1123
+  },
+  "polylane": {
+    "normal": 0.696,
+    "crowded": 0.7182,
+    "hlight": 0.6669,
+    "shadow": 0.6655,
+    "noline": 0.6282,
+    "arrow": 0.69,
+    "curve": 0.6598,
+    "cross": 0.46,
+    "night": 0.6366,
+    "overall": 0.6581
+  },
+  "scnn": {
+    "normal": 0.906,
+    "crowded": 0.697,
+    "hlight": 0.659,
+    "shadow": 0.669,
+    "noline": 0.439,
+    "arrow": 0.841,
+    "curve": 0.644,
+    "cross": null,
+    "night": 0.661,
+    "overall": 0.716
+  }
+}
