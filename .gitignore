@@ -57,3 +57,4 @@ ieee_paper/*.fdb_latexmk
 *.swp
 *.swo
 .claude/
+ieee_paper/text_to_humanize.txt
